@@ -21,7 +21,7 @@ db.serialize(() => {
     name TEXT,
     username TEXT,
     stars INTEGER DEFAULT 0
-  ));
+));
 
   db.run(CREATE TABLE IF NOT EXISTS messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
