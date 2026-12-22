@@ -11,7 +11,7 @@ app.use(express.json());
 app.use(express.static(__dirname));
 
 const server = http.createServer(app);
-const io = new Server(server, {
+const io = new Server(server, {}
   cors: { origin: '*' }
 });
 
