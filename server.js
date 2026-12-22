@@ -39,7 +39,7 @@ app.post('/api/login', (req, res) => {
     if (row) return res.json(row);
     db.run(
       'INSERT INTO users (phone, name, username) VALUES (?, ?, ?)',
-      [phone, name  'Пользователь', username  ('user_' + Date.now().toString().slice(-4))],
+     [phone, name  'Пользователь', username  ('user_' + Date.now().toString().slice(-4))],
       function () {
         res.json({ id: this.lastID, phone, name: name || 'Пользователь', stars: 0 });
       }
