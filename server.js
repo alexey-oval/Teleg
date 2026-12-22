@@ -29,7 +29,6 @@ db.serialize (() => {
     sender TEXT,
     text TEXT,
     time TEXT
-  ));
 });
 
 app.post('/api/login', (req, res) => {
