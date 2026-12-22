@@ -21,7 +21,7 @@ db.serialize () => {
     'name TEXT',
     'username TEXT',
     stars INTEGER DEFAULT 0'
-);
+});
 
   db.run(CREATE TABLE IF NOT EXISTS messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,7 +29,7 @@ db.serialize () => {
     sender TEXT,
     text TEXT,
     time TEXT
-});
+);
 
 app.post('/api/login', (req, res) => {
   const { phone, name, username } = req.body;
