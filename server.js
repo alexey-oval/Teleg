@@ -12,24 +12,24 @@ app.use(express.static(__dirname));
 
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' }});
-
 const db = new sqlite3.Database('./chat.db');
-db.serialize () => {
-  db.run('CREATE TABLE IF NOT EXISTS users (
-    'id INTEGER PRIMARY KEY AUTOINCREMENT',
-    'phone TEXT UNIQUE',
-    'name TEXT',
-    'username TEXT',
-    stars INTEGER DEFAULT 0'
-});
+
+db.serialize(() => {
+  db.run(CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    phone TEXT UNIQUE,
+    name TEXT,
+    username TEXT,
+    stars INTEGER DEFAULT 0
+  ));
 
   db.run(CREATE TABLE IF NOT EXISTS messages (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     room TEXT,
     sender TEXT,
-    text TEXT,
-    time TEXT
-);
+    text TEXT
+  ));
+});
 
 app.post('/api/login', (req, res) => {
   const { phone, name, username } = req.body;
